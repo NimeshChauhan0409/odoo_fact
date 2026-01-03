@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+
+    <record id="trekking_list" model="ir.ui.view">
+        <field name="name">trekking.list</field>
+        <field name="model">trekking.trekking</field>
+        <field name="arch" type="html">
+            <list>
+                <field name="name"/>
+                <field name="kms"/>
+                <field name="average"/>
+                <field name="experience_level"/>
+                <field name="blood_group"/>
+                <field name="covid_19_certificate"/>
+            </list>
+        </field>
+    </record>
+
+
+    <record id="trekking_form" model="ir.ui.view">
+        <field name="name">trekking.form</field>
+        <field name="model">trekking.trekking</field>
+        <field name="arch" type="html">
+            <form>
+                <sheet>
+                    <div class="o_employee_avatar m-0 p-0">
+                        <field name="photo_video_consent" widget="image" class="oe_avatar m-0" options="{&quot;zoom&quot;: true, &quot;preview_image&quot;:&quot;avatar_128&quot;}"/>
+                    </div>
+                    <group>
+                        <field name="name"/>
+                        <field name="trekk_area_id" widget="many2many_tags"/>
+                        <field name="kms"/>
+                        <field name="average"/>
+                        <field name="experience_level"/>
+                        <field name="blood_group"/>
+                        <field name="covid_19_certificate"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_trekk" model="ir.actions.act_window">
+        <field name="name">Trekking Path</field>
+        <field name="res_model">trekking.trekking</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_similing_face">Create your first student</p>
+        </field>
+    </record>
+
+
+</odoo>

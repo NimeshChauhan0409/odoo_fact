@@ -1,0 +1,16 @@
+{
+    'name' : 'College ERP',
+    'version' : '18.0.1.1',
+    'license': "LGPL-3",
+    'summary':'An erp for college education',
+    'description' : """From students admitration to exam, this covers all aspects of college admitration""",
+    'author': "Shayona Campus",
+    'category':'Education',
+    'maintainer':"Fact-Byte Technologies",
+    'sequence':1,
+    'data':['views/college_student.xml',
+        'views/college_erp_menus.xml'],
+    'application':True,
+    'auto_install':True,
+    'installable':True,
+}

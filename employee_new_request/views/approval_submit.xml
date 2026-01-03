@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="inherit_approval_submited_button" model="ir.ui.view">
+        <field name="name">approval.request.button.form.inherit</field>
+        <field name="model">approval.request</field>
+        <field name="inherit_id" ref="approvals.approval_request_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_confirm']" position="attributes">
+                <attribute name="invisible">[('request_status', '!=', 'submitted')]</attribute>
+            </xpath>
+        </field>
+    </record>
+
+
+
+</odoo>

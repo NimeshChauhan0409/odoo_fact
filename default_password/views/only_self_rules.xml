@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+         <!-- Group: Employee Self Access -->
+        <record id="group_employee_self_user" model="res.groups">
+            <field name="name">Employee Self Access</field>
+            <field name="category_id" ref="base.module_category_employee"/>
+            <field name="comment">Allows employees to see only their own records.</field>
+        </record>
+
+        <!-- Menus assigned to Employee Self Access group -->
+        <record id="menu_hr_expense_custom" model="ir.ui.menu">
+            <field name="name">Custom Approver Menu</field>
+            <field name="parent_id" ref="hr_expense.menu_hr_expense_root"/>
+            <field name="sequence" eval="10"/>
+            <field name="groups_id" eval="[(4, ref('group_employee_self_user'))]"/>
+        </record>
+
+        <record id="base.menu_apps" model="ir.ui.menu">
+            <field name="groups_id" eval="[(4, ref('base.group_system'))]"/>
+        </record>
+
+        <!-- discuss configuration -->
+        <record id="mail.menu_configuration" model="ir.ui.menu">
+            <field name="groups_id" eval="[(4, ref('base.group_erp_manager'))]"/>
+        </record>
+
+        <!-- leave dashboard -->
+        <record id="hr_holidays.menu_hr_holidays_dashboard" model="ir.ui.menu">
+            <field name="groups_id" eval="[(4, ref('base.group_erp_manager'))]"/>
+        </record>
+
+        <record id="hr.menu_hr_department_kanban" model="ir.ui.menu">
+            <field name="groups_id" eval="[(4, ref('base.group_erp_manager'))]"/>
+        </record>
+
+        <!-- Group: Officer: Manage Attendances -->
+        <record id="group_officer_manage_attendances_attendance" model="res.groups">
+            <field name="name">Officer: Manage Attendances</field>
+            <field name="category_id" ref="hr_attendance.group_hr_attendance_officer"/>
+        </record>
+
+        <record id="hr_attendance.menu_hr_attendance_view_attendances" model="ir.ui.menu">
+            <field name="groups_id" eval="[(4, ref('group_officer_manage_attendances_attendance'))]" />
+        </record>
+
+        <record id="hr_attendance.menu_hr_attendance_root" model="ir.ui.menu">
+            <field name="groups_id" eval="[(4, ref('group_officer_manage_attendances_attendance'))]" />
+        </record>
+
+        <!-- Employee Own Record Rule -->
+        <record id="employee_own_record_rule" model="ir.rule">
+            <field name="name">Employee: Only Own Record</field>
+            <field name="model_id" ref="hr.model_hr_employee_public"/>
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_employee_self_user'))]"/>
+        </record>
+
+        <!-- Attendance Rules & Access -->
+        <record id="access_attendance_read" model="ir.model.access">
+            <field name="name">Attendance Access</field>
+            <field name="model_id" ref="hr_attendance.model_hr_attendance"/>
+            <field name="group_id" ref="group_officer_manage_attendances_attendance"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="0"/>
+            <field name="perm_create" eval="0"/>
+            <field name="perm_unlink" eval="0"/>
+        </record>
+
+        <record id="attendance_own_record_rule" model="ir.rule">
+            <field name="name">Attendance: Only Own Record</field>
+            <field name="model_id" ref="hr_attendance.model_hr_attendance"/>
+            <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_officer_manage_attendances_attendance'))]"/>
+        </record>
+
+        <!-- Leave Rules & Access -->
+        <record id="access_leave_read" model="ir.model.access">
+            <field name="name">Leave Access</field>
+            <field name="model_id" ref="hr_holidays.model_hr_leave_allocation"/>
+            <field name="group_id" ref="group_employee_self_user"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+
+        <record id="leave_own_record_rule" model="ir.rule">
+            <field name="name">Leave: Only Own Record</field>
+            <field name="model_id" ref="hr_holidays.model_hr_leave_allocation"/>
+            <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_employee_self_user'))]"/>
+        </record>
+
+        <!-- Expenses Access & Rule -->
+        <record id="access_expenses_read" model="ir.model.access">
+            <field name="name">Expenses Access</field>
+            <field name="model_id" ref="hr_expense.model_hr_expense_sheet"/>
+            <field name="group_id" ref="group_employee_self_user"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+
+        <record id="expenses_own_record_rule" model="ir.rule">
+            <field name="name">Expenses: Only Own Record</field>
+            <field name="model_id" ref="hr_expense.model_hr_expense_sheet"/>
+            <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_employee_self_user'))]"/>
+        </record>
+
+        <!-- Employee Manager Group -->
+        <record id="group_employee_manager" model="res.groups">
+            <field name="name">Employee Manager</field>
+            <field name="category_id" ref="base.module_category_employee"/>
+            <field name="comment">Managers can view and edit their related employees.</field>
+        </record>
+
+        <!-- Record Rule: Manager can see their own and related employees -->
+        <record id="rule_manager_related_employees" model="ir.rule">
+            <field name="name">Manager: Related Employee Access</field>
+            <field name="model_id" ref="hr.model_hr_employee_public"/>
+        </record>
+        
+
+    </data>
+</odoo>

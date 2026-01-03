@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <!-- ✏️ Form View Updated -->
+    <record id="employee_outdoor_form" model="ir.ui.view">
+        <field name="name">employee.outdoor.form</field>
+        <field name="model">employee.outdoor</field>
+        <field name="arch" type="xml">
+            <form string="Employee Outdoor">
+                <sheet>                    <!-- ✅ Added <sheet> for better layout -->
+                    <group>
+                        <group>
+                            <field name="employee_code"/>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                        </group>
+                        <group>
+                            <field name="employee_name_id"/>
+                            <!-- ❌ Removed widget="many2many_tags" (invalid for Many2one) -->
+                            <field name="work_schedule_id"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button string="Submit Request" type="object" name="submit_request" class="btn-primary"/>
+                        <button string="Cancel" special="cancel" class="btn-secondary"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ✏️ Corrected action ID spelling -->
+    <record id="employee_outdoor_action" model="ir.actions.act_window">
+        <field name="name">Employee Outdoor</field>
+        <field name="res_model">employee.outdoor</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- ✏️ Updated action reference -->
+    <menuitem id="menu_employee_outdoor" name="Employee Outdoor" parent="hr.menu_config_employee" action="employee_outdoor_action"/>
+</odoo>

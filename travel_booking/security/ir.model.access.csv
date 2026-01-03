@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+travel_booking.access_travel_packages,access_travel_packages,travel_booking.model_travel_packages,base.group_user,1,1,1,1
+travel_booking.access_travel_booking,access_travel_booking,travel_booking.model_travel_booking,base.group_user,1,1,1,1
+travel_booking.access_package_package,access_package_package,travel_booking.model_package_package,base.group_user,1,1,1,1
+travel_booking.access_trekking_trekking,access_trekking_trekking,travel_booking.model_trekking_trekking,base.group_user,1,1,1,1
+travel_booking.access_state_state,access_state_state,travel_booking.model_state_state,base.group_user,1,1,1,1
+travel_booking.access_sales_sales,access_sales_sales,travel_booking.model_sales_sales,base.group_user,1,1,1,1

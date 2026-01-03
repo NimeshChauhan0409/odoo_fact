@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+employee_outdoor.access_employee_outdoor,access_employee_outdoor,employee_outdoor.model_employee_outdoor,base.group_user,1,1,1,1

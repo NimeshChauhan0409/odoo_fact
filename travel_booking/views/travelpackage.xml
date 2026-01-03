@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+
+    <record id="travel_package_list" model="ir.ui.view">
+        <field name="name">travel.package.list</field>
+        <field name="model">travel.packages</field>
+        <field name="arch" type="html">
+            <list>
+                <field name="name"/>
+                <field name="destination"/>
+                <field name="price"/>
+                <field name="duration"/>
+            </list>
+        </field>
+    </record>
+
+
+    <record id="travel_package_form" model="ir.ui.view">
+        <field name="name">travel.package.form</field>
+        <field name="model">travel.packages</field>
+        <field name="arch" type="html">
+            <form>
+                <sheet>
+                    <div class="o_employee_avatar m-0 p-0">
+                        <field name="image" widget="image" class="oe_avatar m-0" options="{&quot;zoom&quot;: true, &quot;preview_image&quot;:&quot;avatar_128&quot;}"/>
+                    </div>
+                    <h1>
+                        <field name="name" placeholder="Your First Name"/>
+                    </h1>
+
+                    <group>
+                        <group>
+                            <field name="lname"/>
+                            <field name="destination"/>
+                            <field name="price"/>
+                            <field name="duration"/>
+                        </group>
+                        <group>
+                            <field name="email"/>
+                            <field name="contact"/>
+                            <field name="transport_mode"/>
+                            <field name="budget"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Contacts and Addresses">
+                            <field name="packages_ids">
+                                <list editable="bottom">
+                                    <field name="travel_id"/>
+                                    <field name="destination"/>
+                                    <field name="duration"/>
+                                    <field name="charges"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="sales &amp; purchase">
+                            <group name="container_row_2">
+                                <group string="Sales" name="sale" priority="1">
+                                    <field name="sales_person_id"/>
+                                    <field name="payment_terms"/>
+                                    <field name="payment_method"/>
+                                    <field name="implemented_by"/>
+                                </group>
+                                <group string="Purchase" name="purchase" priority="2">
+                                    <field name="buyer"/>
+                                    <field name="payment_terms"/>
+                                    <field name="payment_method"/>
+                                    <field name="receipt_reminder"/>
+                                </group>
+                            </group>
+                            <group>
+                                <field name="delivery_method"/>
+                            </group>
+                        </page>
+
+                        <page string="Invoicing">
+                            <!-- <field name="sales_person"/> -->
+                        </page>
+
+                        <page string="Internal Notes">
+                            <!-- <field name="sales_person"/> -->
+                        </page>
+
+                        <page string="Partner Assignment">
+                            <!-- <field name="sales_person"/> -->
+                        </page>
+
+                        <page string="Membership">
+                            <!-- <field name="sales_person"/> -->
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="travel_package_search" model="ir.ui.view">
+        <field name="name">travel.package.search</field>
+        <field name="model">travel.packages</field>
+        <field name="arch" type="html">
+            <search>
+                <field name="name"/>
+                <field name="destination"/>
+                <field name="price"/>
+                <field name="duration"/>
+            </search>
+        </field>
+    </record>
+
+
+    <record id="travel_package_kanban" model="ir.ui.view">
+        <field name="name">travel.package.kanban</field>
+        <field name="model">travel.packages</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="kanban-box">
+                        <field name="name"/>
+                        <field name="destination"/>
+                        <field name="price"/>
+                        <field name="duration"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+
+    <record id="action_travel_package" model="ir.actions.act_window">
+        <field name="name">Travel Package</field>
+        <field name="res_model">travel.packages</field>
+        <field name="view_mode">list,form,kanban</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_similing_face">Create your first student</p>
+        </field>
+    </record>
+
+
+    <menuitem id="menu_travel_package_root" action="action_travel_package" name="Travel Package"/>
+
+    <menuitem id="menu_travel_package" name="Travel Package" parent="menu_travel_package_root" action="action_travel_package"/>
+    <menuitem id="menu_travel_booking" name="travel booking" parent="menu_travel_package_root" action="action_travel_booking"/>
+    <menuitem id="menu_travel_package1" name="package" parent="menu_travel_package_root" action="action_package"/>
+
+    <menuitem id="menu_travel_trekking" name="trekking" parent="menu_travel_package_root" action="action_trekk"/>
+
+    <menuitem
+        id="menu_travel_state"
+        name="State"
+        parent="menu_travel_package_root"
+        action="action_state"/>
+
+    <menuitem
+        id="menu_travel_sales"
+        name="Sales" parent="menu_travel_package_root" action="action_sales"/>
+</odoo>
+
+
+

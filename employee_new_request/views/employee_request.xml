@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Inherit Employee Form to Add Approve Button -->
+    <record id="view_employee_request" model="ir.ui.view">
+        <field name="name">hr.employee.request</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="create_approval_request"
+                        type="object"
+                        string="Approve"
+                        class="btn-primary"
+                        groups="hr.group_hr_manager"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ✅ Approval Category Record -->
+    <record id="employee_approval_category" model="approval.category">
+        <field name="name">Employee Approval</field>
+    </record>
+
+</odoo>

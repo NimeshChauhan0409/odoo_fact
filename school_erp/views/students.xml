@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+
+    <record id="record_student_list" model="ir.ui.view">
+        <field name="name">student.form</field>
+        <field name="model">student.student</field>
+        <field name="arch" type="html">
+            <form>
+                <sheet>
+                    <group>
+                        <h1>
+                            <field name="name" placeholder="e.g. Enter Your Name"/>
+                        </h1>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="age"/>
+                            <field name="gender"/>
+                            <field name="DOB"/>
+                            <field name="email"/>
+                            <field name="contact"/>
+                            <field name="course"/>
+                            <field name="admission_date"/>
+                        </group>
+                        <group>
+                            <field name="identity"/>
+                            <field name="blood_group"/>
+                            <field name="section"/>
+                            <field name="scholarship_eligible"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Schools Attended">
+                            <field name="school_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="address"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+
+    <record id="action_student_erp" model="ir.actions.act_window">
+        <field name="name">student ERP</field>
+        <field name="res_model">student.student</field>
+        <field name="view_mode">form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_similing_face">Create your first student</p>
+        </field>
+    </record>
+
+</odoo>

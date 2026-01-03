@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+
+
+    <record id="state_list" model="ir.ui.view">
+        <field name="name">state.list</field>
+        <field name="model">state.state</field>
+        <field name="arch" type="html">
+            <list>
+                <field name="state_name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="state_form" model="ir.ui.view">
+        <field name="name">state.form</field>
+        <field name="model">state.state</field>
+        <field name="arch" type="html">
+            <form>
+                <sheet>
+                    <group>
+                        <field name ="state_name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_state" model="ir.actions.act_window">
+        <field name="name">state</field>
+        <field name="res_model">state.state</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_similing_face">Create your first student</p>
+        </field>
+    </record>
+
+</odoo>

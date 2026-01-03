@@ -1,0 +1,20 @@
+{
+    'name' : "Travel Booking",
+    'version' : "18.0.1.1",
+    'license' : "LGPL-3",
+    'summary' : "its a travel company",
+    'description' : "Custom travel package and booking website",
+    'category' : "Traveling",
+    'sequence' : 1,
+    'depends': ['stock'],
+    'data': ['security/ir.model.access.csv',
+        'views/sales.xml',
+        'views/state.xml',
+        'views/treking.xml',
+        'views/package.xml',
+        'views/customer.xml',
+        'views/travelpackage.xml'],
+    'application' : True,
+    'auto_install' : True,
+    'installable' : True
+}

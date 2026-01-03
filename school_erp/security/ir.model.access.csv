@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+school_erp.access_teachers_staff,access_teachers_staff,school_erp.model_teachers_staff,base.group_user,1,1,1,1
+school_erp.access_student_student,access_student_student,school_erp.model_student_student,base.group_user,1,1,1,1
+school_erp.access_school_school,access_school_school,school_erp.model_school_school,base.group_user,1,1,1,1
